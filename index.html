@@ -2,51 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khushi 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Khushi 💗</title>
+
   <style>
+    /* =========================
+       THEME + RESET
+    ========================== */
     :root{
-      --pink1:#ffe6f1;
-      --pink2:#ffd1e6;
-      --pink3:#ffb6d5;
-      --text:#4a2240;
-      --btn:#ff5fa2;
-      --btn2:#ff2f87;
+      --bg1:#ffeaf4;
+      --bg2:#ffd3e6;
+      --bg3:#ffb9d8;
+
+      --glass: rgba(255,255,255,0.58);
+      --glassBorder: rgba(255,255,255,0.65);
+
+      --ink:#4a2040;
+      --muted: rgba(74,32,64,0.78);
+
+      --yes1:#ff4d9a;
+      --yes2:#ff1f77;
+
+      --shadow: 0 18px 55px rgba(0,0,0,0.16);
+      --radius: 24px;
     }
 
     *{ box-sizing:border-box; }
+    html,body{ height:100%; }
     body{
       margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
       overflow:hidden;
-      height:100vh;
-      background: radial-gradient(circle at top, var(--pink1), var(--pink2), var(--pink3));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2), var(--bg3));
     }
 
-    /* Cute floating background layer */
-    .bg{
+    /* =========================
+       BACKGROUND DECOR
+    ========================== */
+    .bg-layer{
       position:fixed;
       inset:0;
       pointer-events:none;
-      opacity:0.55;
+      opacity:0.60;
       filter: saturate(1.05);
     }
-    .floaty{
+    .float{
       position:absolute;
-      font-size: clamp(20px, 3.5vw, 44px);
+      transform: translate(-50%, -50%);
+      font-size: clamp(18px, 3.2vw, 44px);
       animation: drift linear infinite;
       user-select:none;
-      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
     }
     @keyframes drift{
-      0%   { transform: translate(-50%, -50%) translateY(30px); opacity:0.0;}
-      10%  { opacity:0.85; }
-      90%  { opacity:0.85; }
-      100% { transform: translate(-50%, -50%) translateY(-60px); opacity:0.0;}
+      0%   { transform: translate(-50%, -50%) translateY(35px); opacity:0; }
+      12%  { opacity:0.9; }
+      88%  { opacity:0.9; }
+      100% { transform: translate(-50%, -50%) translateY(-70px); opacity:0; }
     }
 
-    /* Pages */
+    /* =========================
+       LAYOUT
+    ========================== */
     .page{
       position:relative;
       height:100vh;
@@ -54,209 +72,415 @@
       display:flex;
       align-items:center;
       justify-content:center;
-      padding:24px;
+      padding: 26px 18px;
     }
 
     .card{
-      width:min(680px, 92vw);
-      background: rgba(255,255,255,0.55);
-      border: 1px solid rgba(255,255,255,0.55);
-      backdrop-filter: blur(10px);
-      border-radius: 22px;
+      width:min(760px, 94vw);
+      background: var(--glass);
+      border: 1px solid var(--glassBorder);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
       padding: 26px 22px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
       text-align:center;
       position:relative;
+      overflow:hidden;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.60);
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     h1{
-      margin:0 0 10px;
-      font-size: clamp(26px, 4.5vw, 44px);
-      line-height:1.12;
-    }
-    p{
-      margin:0 0 18px;
-      font-size: clamp(14px, 2.2vw, 18px);
-      opacity:0.9;
+      margin: 4px 0 10px;
+      font-size: clamp(24px, 4.6vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
     }
 
+    .subtitle{
+      margin: 0 auto 16px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    .divider{
+      height:1px;
+      width:100%;
+      background: linear-gradient(90deg, transparent, rgba(74,32,64,0.18), transparent);
+      margin: 18px 0;
+    }
+
+    /* =========================
+       BUTTONS
+    ========================== */
     .btn-row{
       display:flex;
-      gap:14px;
-      justify-content:center;
       align-items:center;
-      margin-top:10px;
+      justify-content:center;
+      gap:14px;
       flex-wrap:wrap;
+      margin-top: 10px;
     }
 
-    button{
+    .btn{
       border:0;
-      padding: 14px 22px;
-      border-radius: 14px;
+      padding: 14px 20px;
+      border-radius: 16px;
       font-size: 18px;
       cursor:pointer;
-      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-      box-shadow: 0 10px 22px rgba(255, 47, 135, 0.18);
+      transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
+      box-shadow: 0 12px 22px rgba(255, 31, 119, 0.18);
+      user-select:none;
     }
-    #yesBtn{
-      background: linear-gradient(135deg, var(--btn), var(--btn2));
+    .btn:active{ transform: translateY(1px) scale(0.99); }
+
+    .btn-yes{
+      background: linear-gradient(135deg, var(--yes1), var(--yes2));
       color:white;
+      min-width: 130px;
     }
-    #yesBtn:hover{ transform: translateY(-2px) scale(1.02); }
+    .btn-yes:hover{ transform: translateY(-2px) scale(1.02); filter: brightness(1.02); }
 
-    /* The "No" button is positioned absolutely so it can run away */
-    #noBtn{
-      position:absolute;
+    /* "No" is absolute so it can run around the screen */
+    .btn-no{
+      position:fixed;
       left: 50%;
-      top: 70%;
+      top: 72%;
       transform: translate(-50%, -50%);
-      background: rgba(255,255,255,0.9);
-      color: var(--text);
-      border: 2px dashed rgba(74,34,64,0.35);
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      border: 2px dashed rgba(74,32,64,0.35);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.10);
+      z-index: 50;
     }
 
-    .hint{
-      margin-top:16px;
+    .tiny-note{
+      margin-top: 14px;
       font-size: 13px;
-      opacity:0.75;
+      color: rgba(74,32,64,0.68);
     }
 
-    /* Celebration page */
-    #page2{ display:none; }
-    .big{
-      font-size: clamp(36px, 6vw, 64px);
-      margin-bottom: 8px;
+    /* =========================
+       DIALOG / THOUGHTS PANEL
+    ========================== */
+    .thoughts{
+      text-align:left;
+      margin: 14px auto 0;
+      max-width: 64ch;
+      padding: 16px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.62);
     }
-    .sub{
-      font-size: clamp(16px, 2.5vw, 20px);
-      margin-bottom: 8px;
+    .thoughts h3{
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+    .thoughts p{
+      margin: 8px 0;
+      color: rgba(74,32,64,0.82);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+    .type{
+      display:inline-block;
+      border-right: 2px solid rgba(74,32,64,0.35);
+      padding-right: 2px;
+      white-space: nowrap;
+      overflow:hidden;
+      vertical-align: bottom;
     }
 
-    /* Confetti canvas */
+    /* =========================
+       PAGES VISIBILITY
+    ========================== */
+    [data-page] { display:none; }
+    [data-page].active { display:flex; }
+
+    /* =========================
+       CONFETTI
+    ========================== */
     #confetti{
       position:fixed;
       inset:0;
       pointer-events:none;
+      z-index: 10;
     }
 
-    /* tiny bouncing hearts */
+    /* =========================
+       LITTLE MICRO-ANIMS
+    ========================== */
     .pulse{
       display:inline-block;
-      animation: pop 0.9s ease-in-out infinite;
+      animation: pop 0.95s ease-in-out infinite;
     }
     @keyframes pop{
       0%,100%{ transform: scale(1); }
       50%{ transform: scale(1.12); }
     }
+
+    .wiggle{
+      display:inline-block;
+      animation: wig 1.4s ease-in-out infinite;
+      transform-origin: 50% 60%;
+    }
+    @keyframes wig{
+      0%,100%{ transform: rotate(0deg); }
+      25%{ transform: rotate(-4deg); }
+      75%{ transform: rotate(4deg); }
+    }
+
+    /* Mobile friendliness */
+    @media (max-width: 480px){
+      .btn { width: 90%; max-width: 320px; }
+      .btn-no{ width:auto; }
+    }
   </style>
 </head>
+
 <body>
-  <div class="bg" id="bg"></div>
+  <div class="bg-layer" id="bg"></div>
   <canvas id="confetti"></canvas>
 
-  <!-- Page 1 -->
-  <section class="page" id="page1">
-    <div class="card" id="card1">
-      <h1>Khushi !! Will you be my valentine please ? 💝</h1>
-      <p>Just say yes and make my day 🧸🎈</p>
+  <!-- =========================
+       PAGE 1: INTRO
+  ========================== -->
+  <section class="page active" data-page="intro">
+    <div class="card">
+      <div class="badge">🧸💗 Tiny surprise for you…</div>
+      <h1><span class="wiggle">Hi Khushi</span> ✨</h1>
+      <p class="subtitle">
+        Open this with a smile please 😌<br/>
+        I made something cute… and slightly annoying (just a little).
+      </p>
+
+      <div class="divider"></div>
 
       <div class="btn-row">
-        <button id="yesBtn">Yes 💖</button>
+        <button class="btn btn-yes" id="startBtn">Continue ➜</button>
       </div>
 
-      <button id="noBtn" aria-label="No button">No 🙈</button>
-
-      <div class="hint">(Try pressing “No” 😄)</div>
+      <div class="tiny-note">P.S. Don’t panic. It’s safe. It’s just love. 💞</div>
     </div>
   </section>
 
-  <!-- Page 2 -->
-  <section class="page" id="page2">
+  <!-- =========================
+       PAGE 2: THE QUESTION
+  ========================== -->
+  <section class="page" data-page="question">
+    <div class="card" id="questionCard">
+      <div class="badge">🎈💕 Level 1: The question</div>
+      <h1>Khushi !! Will you be my valentine please ? 💝</h1>
+      <p class="subtitle" id="teaseLine">
+        Please choose honestly… (but also… choose wisely 😄)
+      </p>
+
+      <div class="btn-row">
+        <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+      </div>
+
+      <div class="tiny-note" id="frustrationMeter">No attempts: 0</div>
+    </div>
+
+    <button class="btn btn-no" id="noBtn" aria-label="No button">No 🙈</button>
+  </section>
+
+  <!-- =========================
+       PAGE 3: CELEBRATION + THOUGHTS
+  ========================== -->
+  <section class="page" data-page="yay">
     <div class="card">
-      <div class="big">Yaayyy!!! <span class="pulse">🎉</span></div>
-      <div class="sub">Now we are Valentines 💘🧸</div>
-      <p>Smile please… because you just made me the happiest 🥹💗</p>
+      <div class="badge">🎉💘 Level 2: Happiness unlocked</div>
+      <h1>Yaaayyy!!! <span class="pulse">🎊</span></h1>
+      <p class="subtitle">
+        Okay… now that you said yes, you deserve the truth. 🥹💗
+      </p>
+
+      <div class="thoughts">
+        <h3>My internal thoughts (only for you) 💌</h3>
+        <p><span class="type" id="type1"></span></p>
+        <p><span class="type" id="type2"></span></p>
+        <p><span class="type" id="type3"></span></p>
+        <p style="margin-top:12px; opacity:.9;">— From someone who chooses you, again and again 💞</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-yes" id="replayBtn">Replay ✨</button>
+      </div>
+
+      <div class="tiny-note">Now screenshot this and send it to me 😌📸</div>
     </div>
   </section>
 
   <script>
-    // 1) Cute background emojis
-    const bg = document.getElementById("bg");
-    const icons = ["🧸","💗","💖","💘","🎈","❤️","💕","🌸","✨","🥰"];
-    const makeFloaty = () => {
-      const el = document.createElement("div");
-      el.className = "floaty";
-      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    /* =========================
+       UTILITIES
+    ========================== */
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
 
-      const x = Math.random() * 100;
-      const y = 105 + Math.random() * 20; // start slightly below screen
-      const dur = 6 + Math.random() * 7;
-      const delay = Math.random() * 2;
+    const state = {
+      noAttempts: 0,
+      noSpeed: 1,
+      noDistance: 1,
+    };
+
+    function showPage(name){
+      $$("[data-page]").forEach(p => p.classList.remove("active"));
+      $(`[data-page="${name}"]`).classList.add("active");
+    }
+
+    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+    function rand(min,max){ return min + Math.random()*(max-min); }
+
+    /* =========================
+       BACKGROUND FLOATIES
+    ========================== */
+    const bg = $("#bg");
+    const icons = ["🧸","💗","💖","💘","🎈","❤️","💕","🌸","✨","🥰","🎀"];
+    function spawnFloat(){
+      const el = document.createElement("div");
+      el.className = "float";
+      el.textContent = icons[Math.floor(Math.random()*icons.length)];
+
+      const x = Math.random()*100;
+      const y = 108 + Math.random()*18;
+      const dur = 6 + Math.random()*7;
+      const delay = Math.random()*1.6;
 
       el.style.left = x + "vw";
       el.style.top  = y + "vh";
       el.style.animationDuration = dur + "s";
       el.style.animationDelay = delay + "s";
-      el.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      el.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
 
       bg.appendChild(el);
+      setTimeout(()=> el.remove(), (dur+delay)*1000);
+    }
+    for(let i=0;i<18;i++) spawnFloat();
+    setInterval(spawnFloat, 430);
 
-      // remove after animation
-      setTimeout(() => el.remove(), (dur + delay) * 1000);
-    };
+    /* =========================
+       RUNAWAY "NO" BUTTON
+    ========================== */
+    const noBtn = $("#noBtn");
+    const teaseLine = $("#teaseLine");
+    const frustrationMeter = $("#frustrationMeter");
 
-    // seed + loop
-    for(let i=0;i<18;i++) makeFloaty();
-    setInterval(makeFloaty, 420);
+    const teaseScripts = [
+      "Please choose honestly… (but also… choose wisely 😄)",
+      "No is not available today 😌",
+      "Try again 😇 (you’re getting warmer)",
+      "Okay okay… you’re stubborn 😭",
+      "Still no? wow 😤",
+      "At this point… I’m impressed 😂",
+      "Khushi plsss 😭💗",
+      "No button is on cardio mode 🏃‍♀️💨",
+      "This is your sign to click YES 😌✨"
+    ];
 
-    // 2) Runaway "No" button logic
-    const noBtn = document.getElementById("noBtn");
-    const card1 = document.getElementById("card1");
-
-    function moveNoButton(){
-      const pad = 10;
-
-      // viewport bounds
+    function moveNoButton(extraSpice=false){
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
-      // button size
       const rect = noBtn.getBoundingClientRect();
       const bw = rect.width;
       const bh = rect.height;
 
-      // keep it within the screen
-      const x = pad + Math.random() * (vw - bw - pad*2);
-      const y = pad + Math.random() * (vh - bh - pad*2);
+      // distance grows with attempts
+      const pad = 10;
+      const safeW = vw - bw - pad*2;
+      const safeH = vh - bh - pad*2;
+
+      const x = pad + Math.random() * safeW;
+      const y = pad + Math.random() * safeH;
 
       noBtn.style.left = x + "px";
       noBtn.style.top  = y + "px";
       noBtn.style.transform = "translate(0,0)";
+
+      if(extraSpice){
+        // tiny shake effect
+        noBtn.animate(
+          [{ transform:"translate(0,0) rotate(0deg)" }, { transform:"translate(2px,-2px) rotate(2deg)" }, { transform:"translate(0,0) rotate(0deg)" }],
+          { duration: 220, iterations: 1 }
+        );
+      }
     }
 
-    // Hover + touch attempts
-    noBtn.addEventListener("mouseenter", moveNoButton);
-    noBtn.addEventListener("mousemove", moveNoButton);
-    noBtn.addEventListener("pointerenter", moveNoButton);
-    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
-    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
+    function registerNoAttempt(){
+      state.noAttempts++;
+      frustrationMeter.textContent = `No attempts: ${state.noAttempts}`;
 
-    // Start with a slightly off-center playful position
-    setTimeout(moveNoButton, 350);
+      // More attempts => more speed/distance (she gets frustrated)
+      state.noSpeed = clamp(1 + state.noAttempts*0.18, 1, 3.6);
 
-    // 3) Yes -> celebration page + confetti
-    const yesBtn = document.getElementById("yesBtn");
-    const page1 = document.getElementById("page1");
-    const page2 = document.getElementById("page2");
+      const msg = teaseScripts[Math.min(state.noAttempts, teaseScripts.length-1)];
+      teaseLine.textContent = msg;
 
-    yesBtn.addEventListener("click", () => {
-      page1.style.display = "none";
-      page2.style.display = "flex";
-      startConfetti(2200);
+      // make it harder after a few tries
+      if(state.noAttempts >= 3){
+        noBtn.textContent = (state.noAttempts % 2 === 0) ? "No 🙅‍♀️" : "No 🙈";
+      }
+      if(state.noAttempts >= 6){
+        noBtn.textContent = "No (impossible) 😭";
+      }
+      if(state.noAttempts >= 9){
+        noBtn.textContent = "NO?? 😂💨";
+      }
+    }
+
+    function scheduleRunaway(){
+      // emulate "runs away faster" by moving repeatedly
+      const moves = clamp(Math.floor(state.noAttempts/2), 1, 6);
+      for(let i=0;i<moves;i++){
+        setTimeout(()=> moveNoButton(i===moves-1), i * (120 / state.noSpeed));
+      }
+    }
+
+    // Hover + chase behavior
+    ["mouseenter","pointerenter","mousemove","pointermove"].forEach(evt=>{
+      noBtn.addEventListener(evt, ()=>{
+        registerNoAttempt();
+        scheduleRunaway();
+      });
     });
 
-    // 4) Simple confetti (no external libraries)
-    const canvas = document.getElementById("confetti");
+    // Touch + click (mobile frustration)
+    noBtn.addEventListener("touchstart", (e)=>{
+      e.preventDefault();
+      registerNoAttempt();
+      scheduleRunaway();
+    }, {passive:false});
+
+    noBtn.addEventListener("click", (e)=>{
+      e.preventDefault();
+      registerNoAttempt();
+      scheduleRunaway();
+    });
+
+    // Initial playful position
+    setTimeout(()=> moveNoButton(false), 250);
+
+    /* =========================
+       CONFETTI (lightweight)
+    ========================== */
+    const canvas = $("#confetti");
     const ctx = canvas.getContext("2d");
     let confettiPieces = [];
     let confettiRunning = false;
@@ -269,23 +493,22 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    function rand(min,max){ return min + Math.random()*(max-min); }
-
-    function makeConfetti(count=160){
+    function makeConfetti(count=220){
       confettiPieces = [];
       for(let i=0;i<count;i++){
         confettiPieces.push({
           x: rand(0, window.innerWidth),
           y: rand(-window.innerHeight, 0),
-          r: rand(3, 7),
-          vy: rand(2, 6),
-          vx: rand(-2, 2),
+          w: rand(5, 10),
+          h: rand(3, 7),
+          vy: rand(2.2, 6.5),
+          vx: rand(-2.2, 2.2),
           rot: rand(0, Math.PI*2),
-          vr: rand(-0.15, 0.15),
-          // soft pink/purple palette generated via HSL
-          h: rand(320, 360),
-          s: rand(65, 95),
-          l: rand(55, 75)
+          vr: rand(-0.16, 0.16),
+          // pink/purple range
+          hue: rand(320, 360),
+          sat: rand(65, 95),
+          lit: rand(55, 75),
         });
       }
     }
@@ -298,6 +521,7 @@
         p.x += p.vx;
         p.y += p.vy;
         p.rot += p.vr;
+
         if(p.y > window.innerHeight + 20){
           p.y = rand(-120, -20);
           p.x = rand(0, window.innerWidth);
@@ -308,20 +532,85 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.fillStyle = `hsl(${p.h} ${p.s}% ${p.l}%)`;
-        ctx.fillRect(-p.r, -p.r, p.r*2.2, p.r*1.2);
+        ctx.fillStyle = `hsl(${p.hue} ${p.sat}% ${p.lit}%)`;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
         ctx.restore();
       }
-
       requestAnimationFrame(drawConfetti);
     }
 
-    function startConfetti(ms=2000){
-      makeConfetti(220);
+    function startConfetti(ms=2400){
+      makeConfetti(260);
       confettiRunning = true;
       drawConfetti();
-      setTimeout(() => { confettiRunning = false; ctx.clearRect(0,0,window.innerWidth, window.innerHeight); }, ms);
+      setTimeout(()=>{
+        confettiRunning = false;
+        ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      }, ms);
     }
+
+    /* =========================
+       TYPEWRITER THOUGHTS
+    ========================== */
+    const thoughtLines = [
+      "I act funny… but I’m serious about you. Like… genuinely serious. 💗",
+      "You make my days softer, happier, and somehow lighter — just by being you. 🌸",
+      "So yes… I wanted this moment with you. Will you be my Valentine? Forever version? 🥹💘"
+    ];
+
+    function typeText(el, text, speed=28){
+      return new Promise(resolve=>{
+        el.textContent = "";
+        let i = 0;
+        const tick = () => {
+          el.textContent = text.slice(0, i++);
+          if(i <= text.length) setTimeout(tick, speed);
+          else resolve();
+        };
+        tick();
+      });
+    }
+
+    async function playThoughts(){
+      const t1 = $("#type1"), t2 = $("#type2"), t3 = $("#type3");
+      // reset
+      [t1,t2,t3].forEach(t => t.textContent="");
+      await typeText(t1, thoughtLines[0], 26);
+      await new Promise(r=>setTimeout(r, 260));
+      await typeText(t2, thoughtLines[1], 24);
+      await new Promise(r=>setTimeout(r, 260));
+      await typeText(t3, thoughtLines[2], 22);
+    }
+
+    /* =========================
+       FLOW CONTROLS
+    ========================== */
+    $("#startBtn").addEventListener("click", ()=>{
+      showPage("question");
+      // ensure No is visible again if replayed
+      noBtn.style.display = "inline-block";
+      setTimeout(()=> moveNoButton(false), 250);
+    });
+
+    $("#yesBtn").addEventListener("click", ()=>{
+      // Hide runaway no + celebrate
+      noBtn.style.display = "none";
+      showPage("yay");
+      startConfetti(2600);
+      playThoughts();
+    });
+
+    $("#replayBtn").addEventListener("click", ()=>{
+      // Reset state for more fun
+      state.noAttempts = 0;
+      state.noSpeed = 1;
+      frustrationMeter.textContent = "No attempts: 0";
+      teaseLine.textContent = teaseScripts[0];
+      noBtn.textContent = "No 🙈";
+      showPage("intro");
+      noBtn.style.display = "inline-block";
+      setTimeout(()=> moveNoButton(false), 250);
+    });
   </script>
 </body>
 </html>
