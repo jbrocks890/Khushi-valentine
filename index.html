@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushi 💖</title>
+  <style>
+    :root{
+      --pink1:#ffe6f1;
+      --pink2:#ffd1e6;
+      --pink3:#ffb6d5;
+      --text:#4a2240;
+      --btn:#ff5fa2;
+      --btn2:#ff2f87;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      overflow:hidden;
+      height:100vh;
+      background: radial-gradient(circle at top, var(--pink1), var(--pink2), var(--pink3));
+    }
+
+    /* Cute floating background layer */
+    .bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:0.55;
+      filter: saturate(1.05);
+    }
+    .floaty{
+      position:absolute;
+      font-size: clamp(20px, 3.5vw, 44px);
+      animation: drift linear infinite;
+      user-select:none;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes drift{
+      0%   { transform: translate(-50%, -50%) translateY(30px); opacity:0.0;}
+      10%  { opacity:0.85; }
+      90%  { opacity:0.85; }
+      100% { transform: translate(-50%, -50%) translateY(-60px); opacity:0.0;}
+    }
+
+    /* Pages */
+    .page{
+      position:relative;
+      height:100vh;
+      width:100vw;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:min(680px, 92vw);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.55);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      text-align:center;
+      position:relative;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 4.5vw, 44px);
+      line-height:1.12;
+    }
+    p{
+      margin:0 0 18px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity:0.9;
+    }
+
+    .btn-row{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      align-items:center;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 18px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      box-shadow: 0 10px 22px rgba(255, 47, 135, 0.18);
+    }
+    #yesBtn{
+      background: linear-gradient(135deg, var(--btn), var(--btn2));
+      color:white;
+    }
+    #yesBtn:hover{ transform: translateY(-2px) scale(1.02); }
+
+    /* The "No" button is positioned absolutely so it can run away */
+    #noBtn{
+      position:absolute;
+      left: 50%;
+      top: 70%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.9);
+      color: var(--text);
+      border: 2px dashed rgba(74,34,64,0.35);
+    }
+
+    .hint{
+      margin-top:16px;
+      font-size: 13px;
+      opacity:0.75;
+    }
+
+    /* Celebration page */
+    #page2{ display:none; }
+    .big{
+      font-size: clamp(36px, 6vw, 64px);
+      margin-bottom: 8px;
+    }
+    .sub{
+      font-size: clamp(16px, 2.5vw, 20px);
+      margin-bottom: 8px;
+    }
+
+    /* Confetti canvas */
+    #confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+    }
+
+    /* tiny bouncing hearts */
+    .pulse{
+      display:inline-block;
+      animation: pop 0.9s ease-in-out infinite;
+    }
+    @keyframes pop{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.12); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- Page 1 -->
+  <section class="page" id="page1">
+    <div class="card" id="card1">
+      <h1>Khushi !! Will you be my valentine please ? 💝</h1>
+      <p>Just say yes and make my day 🧸🎈</p>
+
+      <div class="btn-row">
+        <button id="yesBtn">Yes 💖</button>
+      </div>
+
+      <button id="noBtn" aria-label="No button">No 🙈</button>
+
+      <div class="hint">(Try pressing “No” 😄)</div>
+    </div>
+  </section>
+
+  <!-- Page 2 -->
+  <section class="page" id="page2">
+    <div class="card">
+      <div class="big">Yaayyy!!! <span class="pulse">🎉</span></div>
+      <div class="sub">Now we are Valentines 💘🧸</div>
+      <p>Smile please… because you just made me the happiest 🥹💗</p>
+    </div>
+  </section>
+
+  <script>
+    // 1) Cute background emojis
+    const bg = document.getElementById("bg");
+    const icons = ["🧸","💗","💖","💘","🎈","❤️","💕","🌸","✨","🥰"];
+    const makeFloaty = () => {
+      const el = document.createElement("div");
+      el.className = "floaty";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+      const x = Math.random() * 100;
+      const y = 105 + Math.random() * 20; // start slightly below screen
+      const dur = 6 + Math.random() * 7;
+      const delay = Math.random() * 2;
+
+      el.style.left = x + "vw";
+      el.style.top  = y + "vh";
+      el.style.animationDuration = dur + "s";
+      el.style.animationDelay = delay + "s";
+      el.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+
+      bg.appendChild(el);
+
+      // remove after animation
+      setTimeout(() => el.remove(), (dur + delay) * 1000);
+    };
+
+    // seed + loop
+    for(let i=0;i<18;i++) makeFloaty();
+    setInterval(makeFloaty, 420);
+
+    // 2) Runaway "No" button logic
+    const noBtn = document.getElementById("noBtn");
+    const card1 = document.getElementById("card1");
+
+    function moveNoButton(){
+      const pad = 10;
+
+      // viewport bounds
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // button size
+      const rect = noBtn.getBoundingClientRect();
+      const bw = rect.width;
+      const bh = rect.height;
+
+      // keep it within the screen
+      const x = pad + Math.random() * (vw - bw - pad*2);
+      const y = pad + Math.random() * (vh - bh - pad*2);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    // Hover + touch attempts
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mousemove", moveNoButton);
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
+
+    // Start with a slightly off-center playful position
+    setTimeout(moveNoButton, 350);
+
+    // 3) Yes -> celebration page + confetti
+    const yesBtn = document.getElementById("yesBtn");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+
+    yesBtn.addEventListener("click", () => {
+      page1.style.display = "none";
+      page2.style.display = "flex";
+      startConfetti(2200);
+    });
+
+    // 4) Simple confetti (no external libraries)
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeCanvas(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function rand(min,max){ return min + Math.random()*(max-min); }
+
+    function makeConfetti(count=160){
+      confettiPieces = [];
+      for(let i=0;i<count;i++){
+        confettiPieces.push({
+          x: rand(0, window.innerWidth),
+          y: rand(-window.innerHeight, 0),
+          r: rand(3, 7),
+          vy: rand(2, 6),
+          vx: rand(-2, 2),
+          rot: rand(0, Math.PI*2),
+          vr: rand(-0.15, 0.15),
+          // soft pink/purple palette generated via HSL
+          h: rand(320, 360),
+          s: rand(65, 95),
+          l: rand(55, 75)
+        });
+      }
+    }
+
+    function drawConfetti(){
+      if(!confettiRunning) return;
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+
+      for(const p of confettiPieces){
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if(p.y > window.innerHeight + 20){
+          p.y = rand(-120, -20);
+          p.x = rand(0, window.innerWidth);
+        }
+        if(p.x < -20) p.x = window.innerWidth + 20;
+        if(p.x > window.innerWidth + 20) p.x = -20;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = `hsl(${p.h} ${p.s}% ${p.l}%)`;
+        ctx.fillRect(-p.r, -p.r, p.r*2.2, p.r*1.2);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawConfetti);
+    }
+
+    function startConfetti(ms=2000){
+      makeConfetti(220);
+      confettiRunning = true;
+      drawConfetti();
+      setTimeout(() => { confettiRunning = false; ctx.clearRect(0,0,window.innerWidth, window.innerHeight); }, ms);
+    }
+  </script>
+</body>
+</html>
